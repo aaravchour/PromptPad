@@ -230,6 +230,18 @@ pub fn commands() -> Vec<Command> {
     ]
 }
 
+/// Commands with shortcuts, most specific first. egui matches shortcuts
+/// "logically", ignoring ⇧ and ⌥ when a shortcut doesn't name them, so ⌘F
+/// would otherwise swallow ⌘⌥F, ⌘G swallow ⇧⌘G, ⌘S swallow ⇧⌘S, and so on.
+pub fn shortcut_order() -> Vec<Command> {
+    let mut list: Vec<Command> = commands().into_iter().filter(|c| c.shortcut.is_some()).collect();
+    list.sort_by_key(|c| {
+        let m = c.shortcut.map(|s| s.modifiers).unwrap_or_default();
+        std::cmp::Reverse(u8::from(m.alt) + u8::from(m.shift))
+    });
+    list
+}
+
 pub struct Toast {
     pub text: String,
     pub kind: ToastKind,
@@ -1339,7 +1351,7 @@ impl App {
         if self.modal.is_some() {
             return;
         }
-        let commands = commands();
+        let commands = shortcut_order();
         ctx.input_mut(|input| {
             for command in &commands {
                 if let Some(shortcut) = &command.shortcut
@@ -1974,6 +1986,22 @@ pub fn local_offset_seconds() -> i64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn every_shortcut_reaches_its_own_command() {
+        let order = shortcut_order();
+        for command in commands() {
+            let Some(pressed) = command.shortcut else { continue };
+            let first = order
+                .iter()
+                .find(|c| {
+                    let s = c.shortcut.unwrap();
+                    s.logical_key == pressed.logical_key && pressed.modifiers.matches_logically(s.modifiers)
+                })
+                .unwrap();
+            assert_eq!(first.action, command.action, "{} is taken by {}", command.label, first.label);
+        }
+    }
 
     #[test]
     fn strips_markers() {

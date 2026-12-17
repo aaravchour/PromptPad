@@ -20,6 +20,9 @@ mod theme;
 mod view;
 mod widgets;
 
+#[cfg(test)]
+mod ui_tests;
+
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicI32, Ordering};

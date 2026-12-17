@@ -16,7 +16,7 @@ cargo test
 cargo clippy --all-targets -- -D warnings
 ```
 
-IPC tests create temporary local Unix sockets and need permission to do so. Tests must use synthetic text and temporary profiles, never real user documents. On Linux, install the window-system headers listed in the [CI workflow](.github/workflows/build.yml), and report which native checks you actually ran.
+`src/ui_tests.rs` drives the real UI headlessly with egui_kittest; set `PROMPTPAD_UI_SHOTS=<folder>` to also save rendered PNGs (needs a GPU). Custom widgets must report an accessible label (`Response::widget_info`) so screen readers and these tests can find them. IPC tests create temporary local Unix sockets and need permission to do so. Tests must use synthetic text and temporary profiles, never real user documents. On Linux, install the window-system headers listed in the [CI workflow](.github/workflows/build.yml), and report which native checks you actually ran.
 
 ## Code and tests
 

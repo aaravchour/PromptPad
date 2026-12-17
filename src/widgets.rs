@@ -91,6 +91,8 @@ fn paint_icon(ui: &Ui, icon: Icon, rect: Rect, color: Color32) {
 pub fn icon_button(ui: &mut Ui, palette: &Palette, icon: Icon, tooltip: &str, active: bool) -> Response {
     let size = vec2(28.0, 28.0);
     let (rect, response) = ui.allocate_exact_size(size, Sense::click());
+    let enabled = ui.is_enabled();
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, enabled, tooltip));
     let hovered = response.hovered();
     if active || hovered {
         ui.painter().rect_filled(
@@ -134,6 +136,8 @@ pub fn segmented(ui: &mut Ui, palette: &Palette, labels: &[(&str, &str)], select
     for (i, ((label, tip), w)) in labels.iter().zip(&widths).enumerate() {
         let rect = Rect::from_min_size(pos2(x, outer.top() + 2.0), vec2(*w, height - 4.0));
         let response = ui.interact(rect, ui.scope_id().with(("segment", i)), Sense::click()).on_hover_text(*tip);
+        let enabled = ui.is_enabled();
+        response.widget_info(|| egui::WidgetInfo::selected(egui::Role::RadioButton, enabled, i == selected, *label));
         if i == selected {
             ui.painter().rect_filled(rect, CornerRadius::same(6), palette.canvas);
             ui.painter().rect_stroke(
@@ -166,6 +170,8 @@ pub fn list_row(
     let height = if subtitle.is_empty() { 30.0 } else { 44.0 };
     let width = ui.available_width();
     let (rect, response) = ui.allocate_exact_size(vec2(width, height), Sense::click());
+    let enabled = ui.is_enabled();
+    response.widget_info(|| egui::WidgetInfo::selected(egui::Role::ListBoxOption, enabled, selected, title));
     let painter = ui.painter_at(rect);
     if selected {
         painter.rect_filled(rect, CornerRadius::same(8), palette.accent_soft);
@@ -245,12 +251,16 @@ pub fn secondary_button(ui: &mut Ui, palette: &Palette, label: &str) -> Response
 pub fn chip(ui: &mut Ui, palette: &Palette, label: &str, on: bool, tooltip: &str) -> Response {
     let fill = if on { palette.accent_soft } else { Color32::TRANSPARENT };
     let color = if on { palette.accent } else { palette.secondary };
-    ui.add(
-        egui::Button::new(egui::RichText::new(label).color(color).size(12.5))
-            .fill(fill)
-            .stroke(if on { Stroke::NONE } else { Stroke::new(1.0, palette.border) })
-            .corner_radius(CornerRadius::same(13))
-            .min_size(Vec2::new(0.0, 24.0)),
-    )
-    .on_hover_text(tooltip)
+    let response = ui
+        .add(
+            egui::Button::new(egui::RichText::new(label).color(color).size(12.5))
+                .fill(fill)
+                .stroke(if on { Stroke::NONE } else { Stroke::new(1.0, palette.border) })
+                .corner_radius(CornerRadius::same(13))
+                .min_size(Vec2::new(0.0, 24.0)),
+        )
+        .on_hover_text(tooltip);
+    let enabled = ui.is_enabled();
+    response.widget_info(|| egui::WidgetInfo::selected(egui::Role::CheckBox, enabled, on, tooltip));
+    response
 }

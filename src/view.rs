@@ -628,7 +628,15 @@ impl App {
                     RichText::new(format!("{current} of {count}{}", if self.find.matches.truncated { "+" } else { "" }))
                         .color(palette.secondary)
                 };
-                ui.label(label.size(12.0));
+                // A fixed-width slot, so the buttons don't jump as the count or an error changes.
+                let error = self.find.matches.error.clone();
+                ui.allocate_ui_with_layout(vec2(124.0, 24.0), egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                    ui.set_min_width(124.0);
+                    let response = ui.add(egui::Label::new(label.size(12.0)).truncate());
+                    if let Some(error) = error {
+                        response.on_hover_text(error);
+                    }
+                });
                 if widgets::icon_button(ui, &palette, Icon::ChevronUp, "Previous match (⇧⌘G)", false).clicked() {
                     actions.push(Action::FindPrevious);
                 }
