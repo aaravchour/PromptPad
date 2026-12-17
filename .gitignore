@@ -1,8 +1,6 @@
-build/
+/target/
 dist/
 .DS_Store
-CMakeUserPresets.json
-cmake-build-*/
 .idea/
 .vscode/
 *.user
