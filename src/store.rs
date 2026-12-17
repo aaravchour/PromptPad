@@ -459,6 +459,7 @@ mod tests {
         store.clear_closed_drafts().unwrap();
         assert!(store.load_draft("d1").is_none());
         assert!(!dir.join("recovery/d1.md").exists());
+        drop(store); // Windows can't delete the database while it's open.
         fs::remove_dir_all(dir).unwrap();
     }
 
@@ -475,6 +476,7 @@ mod tests {
         store.save_draft(&draft).unwrap();
         fs::write(dir.join("recovery/d2.md"), "newer").unwrap();
         assert_eq!(store.load_draft("d2").unwrap().content, "newer");
+        drop(store); // Windows can't delete the database while it's open.
         fs::remove_dir_all(dir).unwrap();
     }
 
@@ -489,6 +491,7 @@ mod tests {
         assert_eq!(list.len(), 20);
         assert_eq!(list[0].name, "c24");
         assert_eq!(store.load_checkpoint(list[0].id), "text");
+        drop(store); // Windows can't delete the database while it's open.
         fs::remove_dir_all(dir).unwrap();
     }
 
@@ -509,6 +512,7 @@ mod tests {
         assert_eq!(store.templates("Bug").len(), 1);
         store.remove_folder("f").unwrap();
         assert_eq!(store.load_template("t").unwrap().folder_id, None);
+        drop(store); // Windows can't delete the database while it's open.
         fs::remove_dir_all(dir).unwrap();
     }
 }
