@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1600"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B215E"/><stop offset="1" stop-color="#0E0B19"/></linearGradient></defs><rect width="2560" height="1600" fill="url(#bg)"/>
+<text x="1280" y="700" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="96" font-weight="700" fill="#FFFFFF">Writing a long prompt for your agent?</text>
+<text x="1280" y="850" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="80" fill="#CFC6F2">Press <tspan fill="#FFFFFF" font-weight="700">Ctrl+G</tspan> in Claude Code.</text>
+<text x="1280" y="980" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="54" fill="#9389BE">Or any tool that opens $VISUAL: Codex, Gemini CLI, git…</text></svg>

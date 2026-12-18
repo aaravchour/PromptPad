@@ -228,3 +228,86 @@ fn replace_all_rewrites_every_match() {
     // The file on disk is untouched until an explicit save.
     assert_eq!(std::fs::read_to_string(&fx.file).unwrap(), PROMPT);
 }
+
+/// Records the launch demo as PNG frames (30 fps) from the real app:
+/// `PROMPTPAD_DEMO_DIR=<dir> cargo test record_demo -- --ignored`, then
+/// `scripts/make-demo.sh` turns them into MP4 and GIF. Needs a GPU.
+#[test]
+#[ignore = "renders demo frames on request"]
+fn record_demo() {
+    let Ok(out) = std::env::var("PROMPTPAD_DEMO_DIR") else { return };
+    let out = PathBuf::from(out);
+    std::fs::create_dir_all(&out).unwrap();
+    let dir = std::env::temp_dir().join(format!("promptpad-demo-{}", uuid::Uuid::new_v4().simple()));
+    std::fs::create_dir_all(dir.join("profile")).unwrap();
+    let file = dir.join("prompt.md");
+    let profile = dir.join("profile");
+    let wait = file.clone();
+    let mut h = Harness::builder()
+        .with_size(egui::vec2(1120.0, 700.0))
+        .with_pixels_per_point(2.0)
+        .with_theme(egui::Theme::Dark)
+        .with_os(egui::os::OperatingSystem::Mac)
+        .with_max_steps(12)
+        .build_eframe(move |cc| {
+            let store = Store::open(&profile).unwrap();
+            let (_tx, events) = std::sync::mpsc::channel();
+            let startup = Startup {
+                command: ipc::Command::Wait(wait),
+                profile,
+                exit_code: Arc::new(AtomicI32::new(0)),
+                events,
+                server: None,
+            };
+            App::new(cc, store, startup)
+        });
+    let mut index = 0usize;
+    let mut frame = |h: &mut Harness<'_, App>, copies: usize| {
+        h.run_steps(3);
+        let image = h.render().expect("render");
+        let first = out.join(format!("app-{index:05}.png"));
+        image.save(&first).unwrap();
+        index += 1;
+        for _ in 1..copies {
+            std::fs::copy(&first, out.join(format!("app-{index:05}.png"))).unwrap();
+            index += 1;
+        }
+    };
+
+    h.remove_cursor();
+    frame(&mut h, 30);
+    h.get(by().role(egui::accesskit::Role::MultilineTextInput)).click();
+    h.remove_cursor();
+    frame(&mut h, 8);
+    let prompt = "# Fix the flaky upload test\n\n\
+The `upload_retries` test fails about 1 in 10 runs on CI.\n\n\
+## Do\n\n\
+- Find why the retry timer races the mock server\n\
+- Fix the cause, not the timeout\n\
+- Keep the public API unchanged\n\n\
+## Done when\n\n\
+- The test passes 50 runs in a row\n\
+- `cargo test` is green\n";
+    let chars: Vec<char> = prompt.chars().collect();
+    for chunk in chars.chunks(4) {
+        let text: String = chunk.iter().collect();
+        h.get(by().role(egui::accesskit::Role::MultilineTextInput)).type_text(&text);
+        frame(&mut h, if text.contains('\n') { 3 } else { 2 });
+    }
+    frame(&mut h, 30);
+
+    h.get_by_label("Split").hover();
+    frame(&mut h, 12);
+    h.get_by_label("Split").click();
+    frame(&mut h, 60);
+
+    h.get_by_label_contains("Save and return").hover();
+    frame(&mut h, 24);
+    h.get_by_label_contains("Save and return").click();
+    frame(&mut h, 6);
+    h.remove_cursor();
+    frame(&mut h, 45);
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), prompt, "the prompt was saved to the waiting file");
+    drop(h);
+    let _ = std::fs::remove_dir_all(&dir);
+}
