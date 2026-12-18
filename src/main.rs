@@ -124,6 +124,12 @@ fn main() {
     if let Some([x, y]) = settings.window_pos {
         viewport = viewport.with_position([x, y]);
     }
+    // On macOS the bundle's Liquid Glass icon (assets/PromptPad.icon) is the app icon;
+    // setting a window icon there would replace it in the Dock with a flat image.
+    #[cfg(not(target_os = "macos"))]
+    if let Ok(icon) = eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon-256.png")) {
+        viewport = viewport.with_icon(std::sync::Arc::new(icon));
+    }
     let options = eframe::NativeOptions { viewport, centered: settings.window_pos.is_none(), ..Default::default() };
 
     let startup =

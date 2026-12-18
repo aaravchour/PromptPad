@@ -22,6 +22,20 @@ cp "$repo_dir/LICENSE" "$candidate/Contents/Resources/licenses/PromptPad-MIT.txt
 cp "$repo_dir/THIRD_PARTY_NOTICES.md" "$candidate/Contents/Resources/THIRD_PARTY_NOTICES.md"
 cp -R "$repo_dir/licenses/fonts" "$candidate/Contents/Resources/licenses/fonts"
 
+# App icon. Xcode 26 or later compiles the layered Icon Composer file into a
+# Liquid Glass Assets.car (plus a matching .icns for older macOS). Without it,
+# fall back to assets/PromptPad.icns, a static render of the same icon.
+if xcrun actool "$repo_dir/assets/PromptPad.icon" --compile "$candidate/Contents/Resources" \
+    --platform macosx --minimum-deployment-target 11.0 --app-icon PromptPad \
+    --output-partial-info-plist "$candidate/Contents/icon-partial.plist" >/dev/null 2>&1 \
+    && [ -f "$candidate/Contents/Resources/Assets.car" ]; then
+    rm -f "$candidate/Contents/icon-partial.plist"
+else
+    echo "actool could not compile assets/PromptPad.icon (needs Xcode 26+); using the static icon." >&2
+    rm -f "$candidate/Contents/icon-partial.plist"
+    cp "$repo_dir/assets/PromptPad.icns" "$candidate/Contents/Resources/PromptPad.icns"
+fi
+
 cat > "$candidate/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -34,6 +48,8 @@ cat > "$candidate/Contents/Info.plist" <<PLIST
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>$version</string>
     <key>CFBundleVersion</key><string>$version</string>
+    <key>CFBundleIconFile</key><string>PromptPad</string>
+    <key>CFBundleIconName</key><string>PromptPad</string>
     <key>LSMinimumSystemVersion</key><string>11.0</string>
     <key>NSHighResolutionCapable</key><true/>
     <key>NSSupportsAutomaticGraphicsSwitching</key><true/>
