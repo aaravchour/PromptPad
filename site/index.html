@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PromptPad: the external editor for coding agents</title>
+<meta name="description" content="Press Ctrl+G in Claude Code, write your prompt in Markdown, then Save and return. A free, native, offline editor for Claude Code, Codex, Gemini CLI and any tool that opens $VISUAL.">
+<meta property="og:title" content="PromptPad: the external editor for coding agents">
+<meta property="og:description" content="Press Ctrl+G, write your prompt in Markdown, Save and return. Free, open source, offline.">
+<meta property="og:image" content="og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0f0c1a;--panel:#1a1530;--line:#2d2650;--text:#f2eeff;--muted:#a99fd0;--accent:#8a73f0;--accent2:#d9ccff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+a{color:var(--accent2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{padding:28px 0;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;color:var(--text);text-decoration:none}
+.brand img{width:36px;height:36px}
+nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:15px}
+nav a:hover{color:var(--text)}
+.hero{text-align:center;padding:48px 0 32px;background:radial-gradient(ellipse at top,#2b215e 0,transparent 65%)}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.08;margin:0 0 18px;letter-spacing:-.02em}
+.lead{font-size:20px;color:var(--muted);max-width:640px;margin:0 auto 30px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;border-radius:10px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:#9b86f5}
+.btn.ghost{border:1px solid var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--muted)}
+.small{font-size:14px;color:var(--muted);margin-top:14px}
+video{display:block;width:100%;border-radius:14px;margin:40px auto 0;border:1px solid var(--line)}
+section{padding:56px 0}
+h2{font-size:30px;margin:0 0 24px;letter-spacing:-.01em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.steps .card h3:before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;margin-right:10px}
+pre{background:#0a0814;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent2);margin:18px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.agents{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.agents span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--muted)}
+.shot{width:100%;border-radius:14px;border:1px solid var(--line);margin-top:8px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin:10px 0 0}
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
+@media (max-width:820px){.steps,.grid{grid-template-columns:1fr}nav{display:none}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./"><img src="icon.svg" alt="">PromptPad</a>
+      <nav><a href="#how">How it works</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="https://github.com/aaravchour/PromptPad">GitHub</a></nav>
+    </header>
+    <h1>The external editor<br>for coding agents</h1>
+    <p class="lead">Press <strong>Ctrl+G</strong> in Claude Code, write your prompt in Markdown, then press <strong>Save and return</strong>. It goes straight back to the agent.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/aaravchour/PromptPad/releases/latest/download/PromptPad-0.3.0-macos-universal.dmg">Download for macOS</a>
+      <a class="btn ghost" href="https://github.com/aaravchour/PromptPad">View on GitHub</a>
+    </div>
+    <p class="small">Free and open source (MIT). macOS 11+, Apple Silicon and Intel. <a href="https://github.com/aaravchour/PromptPad/releases/latest">Windows and Linux previews</a>.</p>
+    <video src="demo.mp4" poster="demo-poster.png" autoplay muted loop playsinline aria-label="PromptPad demo: writing a prompt, previewing it, and pressing Save and return"></video>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="how">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="card"><h3>Open it from your agent</h3><p>In Claude Code press Ctrl+G. Codex, Gemini CLI, git and any tool that opens <code>$VISUAL</code> work the same way.</p></div>
+      <div class="card"><h3>Write in a real editor</h3><p>Markdown with live highlighting, headings you can jump between, find and replace, and a side-by-side preview.</p></div>
+      <div class="card"><h3>Save and return</h3><p>One button (<strong>⇧⌘↩</strong>) saves the prompt and hands it back. Close the draft to cancel.</p></div>
+    </div>
+    <p style="color:var(--muted);margin-top:22px">One line of setup in <code>~/.zshrc</code>:</p>
+    <pre>export VISUAL="/Applications/PromptPad.app/Contents/MacOS/promptpad --wait"</pre>
+  </section>
+
+  <section id="features">
+    <h2>Built for long prompts</h2>
+    <div class="grid">
+      <div class="card"><h3>Never lose a prompt</h3><p>Drafts are backed up as you type. Saves are atomic, and PromptPad warns you before overwriting a file that changed on disk.</p></div>
+      <div class="card"><h3>A library of what works</h3><p>Drafts, folders, templates and snippets in a side panel, with search and filters.</p></div>
+      <div class="card"><h3>Your agents' own files</h3><p>Agent files finds the instruction Markdown of the agents on your Mac, like CLAUDE.md and AGENTS.md, and opens them in one place.</p></div>
+      <div class="card"><h3>Private by design</h3><p>No AI calls, no network requests, no telemetry, no account. Prompts stay plain UTF-8 files.</p></div>
+      <div class="card"><h3>Native and small</h3><p>A single Rust binary of about 10 MB. No web view, no Electron.</p></div>
+      <div class="card"><h3>Keyboard first</h3><p>A command palette, quick prompt switcher, heading outline and section moves, all with shortcuts.</p></div>
+    </div>
+    <img class="shot" src="library.png" alt="PromptPad with its library of folders, prompts and templates beside the editor" loading="lazy">
+  </section>
+
+  <section>
+    <h2>Works with your agent</h2>
+    <p style="color:var(--muted);margin:0">Anything that launches <code>$VISUAL</code> or <code>$EDITOR</code> and waits. Agent files also knows these agents' instruction files:</p>
+    <div class="agents"><span>Claude Code</span><span>Codex</span><span>Gemini CLI</span><span>Cursor</span><span>OpenCode</span><span>Amp</span><span>Windsurf</span><span>Qwen Code</span><span>Kiro</span><span>Cline</span><span>Hermes Agent</span></div>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <details><summary>Does PromptPad use AI?</summary><p>No. It's an editor. It never calls a model and makes no network requests. Your agent does the AI part.</p></details>
+    <details><summary>macOS says it can't open the app</summary><p>PromptPad isn't notarised yet. After the first attempt, open System Settings › Privacy & Security and choose Open Anyway next to the PromptPad message. You only need to do this once.</p></details>
+    <details><summary>Why not VS Code or Vim?</summary><p>You can use them. PromptPad opens instantly to a blank prompt, keeps Save and return in view, and keeps your reusable prompts and templates in one place.</p></details>
+    <details><summary>Windows and Linux?</summary><p>Each release includes preview builds. CI builds and tests them, but they haven't been tried by hand yet. Linux needs GTK 3.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">PromptPad is free software under the MIT licence. <a href="https://github.com/aaravchour/PromptPad">Source on GitHub</a> · <a href="https://github.com/aaravchour/PromptPad/releases">Releases</a> · This site has no trackers or cookies.</div>
+</footer>
+</body>
+</html>

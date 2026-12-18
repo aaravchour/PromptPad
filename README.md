@@ -11,7 +11,7 @@ Writing a 40-line prompt in a one-line terminal input is painful. PromptPad is t
 
 It never calls AI, makes no network requests, has no telemetry and needs no account. Your prompts stay plain UTF-8 files on your machine.
 
-![PromptPad writing a sample prompt in light appearance](docs/screenshots/rust/light-editor.png)
+![PromptPad demo: writing a prompt, previewing it side by side, and pressing Save and return](site/demo.gif)
 
 ## Quick start
 
