@@ -3,22 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Use PromptPad as the external editor for Claude Code, Codex, Gemini CLI and OpenCode</title>
+<title>PromptPad setup: external editor for Claude Code, Codex and Gemini CLI</title>
 <meta name="description" content="How to set PromptPad as the editor that opens when you press Ctrl+G in Claude Code, Codex CLI or Gemini CLI, or Ctrl+X E in OpenCode. One line of setup with $VISUAL.">
 <meta property="og:title" content="Set up PromptPad as your coding agent's external editor">
 <meta property="og:description" content="Ctrl+G in Claude Code, Codex and Gemini CLI, Ctrl+X E in OpenCode: one line of setup.">
 <meta property="og:image" content="https://aaravchour.github.io/PromptPad/og.png">
 <meta property="og:url" content="https://aaravchour.github.io/PromptPad/setup.html">
+<meta property="og:site_name" content="PromptPad">
+<meta property="og:type" content="article">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PromptPad: a Markdown editor window with a prompt and a Save and return button">
+<meta name="twitter:title" content="Set up PromptPad as your coding agent's external editor">
+<meta name="twitter:description" content="Ctrl+G in Claude Code, Codex and Gemini CLI, Ctrl+X E in OpenCode: one line of setup.">
+<meta name="twitter:image" content="https://aaravchour.github.io/PromptPad/og.png">
+<meta name="theme-color" content="#f7f5fb">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://aaravchour.github.io/PromptPad/setup.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=2">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "PromptPad",
+     "item": "https://aaravchour.github.io/PromptPad/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Setup",
+     "item": "https://aaravchour.github.io/PromptPad/setup.html"
+    }
+   ]
+  },
+  {
+   "@type": "HowTo",
+   "name": "Use PromptPad as the external editor for Claude Code, Codex CLI, Gemini CLI and OpenCode",
+   "description": "Set PromptPad as $VISUAL so Ctrl+G in your coding agent opens the prompt in PromptPad, then Save and return sends it back.",
+   "totalTime": "PT2M",
+   "tool": [
+    {
+     "@type": "HowToTool",
+     "name": "PromptPad"
+    }
+   ],
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Install PromptPad",
+     "url": "https://aaravchour.github.io/PromptPad/setup.html#install",
+     "text": "Run brew install --cask aaravchour/tap/promptpad, or download the universal DMG and drag PromptPad to Applications."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Make it your editor",
+     "url": "https://aaravchour.github.io/PromptPad/setup.html#visual",
+     "text": "Add export VISUAL=\"promptpad --wait\" to ~/.zshrc or ~/.bashrc, then open a new terminal."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Open it from your agent",
+     "url": "https://aaravchour.github.io/PromptPad/setup.html#agents",
+     "text": "Press Ctrl+G in Claude Code, Codex CLI or Gemini CLI, or Ctrl+X then E in OpenCode."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Write, then Save and return",
+     "url": "https://aaravchour.github.io/PromptPad/setup.html#write",
+     "text": "Write the prompt in Markdown and press Save and return (Shift+Command+Return). The agent continues with your prompt."
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Ctrl+G still opens the old editor",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The agent reads $VISUAL when it starts. Open a new terminal, check that echo $VISUAL prints promptpad --wait, then start the agent again."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "The agent gets my prompt back unchanged",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The editor command is missing --wait, so it exits before you write. Add --wait to $VISUAL."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "command not found: promptpad",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The promptpad command comes with the Homebrew install. With the DMG, use the full path: /Applications/PromptPad.app/Contents/MacOS/promptpad --wait."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./"><img src="icon.svg" alt="">PromptPad</a>
-    <nav aria-label="Sections"><a href="./">Home</a><a href="#install">Install</a><a href="#agents">Agents</a><a href="./#faq">FAQ</a></nav>
+    <nav aria-label="Sections"><a href="./">Home</a><a href="#install">Install</a><a href="#agents">Agents</a><a href="#troubleshooting">Troubleshooting</a><a href="./#faq">FAQ</a></nav>
     <a class="pill ghost" href="https://github.com/aaravchour/PromptPad">Star on GitHub</a>
     <a class="pill dark" href="https://github.com/aaravchour/PromptPad/releases/latest/download/PromptPad-0.3.0-macos-universal.dmg">Download</a>
   </div>
@@ -35,7 +139,7 @@
     <p>PromptPad isn't notarised yet. The first time you open it, macOS blocks it: open System Settings › Privacy &amp; Security and choose <strong>Open Anyway</strong>. You only do this once.</p>
   </section>
 
-  <section>
+  <section id="visual">
     <h2>2. Make it your editor</h2>
     <p>Add one line to <code>~/.zshrc</code> (or <code>~/.bashrc</code>), then open a new terminal. With Homebrew:</p>
     <pre>export VISUAL="promptpad --wait"</pre>
@@ -59,10 +163,20 @@
     <p>Keys come from each tool's documentation and can change between versions. Anything else that launches <code>$VISUAL</code> or <code>$EDITOR</code> and waits works the same way. For tools that don't, write in PromptPad and use <strong>Copy entire prompt</strong> (<code>⌘↩</code>).</p>
   </section>
 
-  <section>
+  <section id="write">
     <h2>4. Write, then Save and return</h2>
     <p>A banner above the editor shows that your terminal is waiting. Write in Markdown with live highlighting, jump between headings, and switch to Split to see the rendered preview. Press <strong>Save and return</strong> and the agent continues with your prompt. Close the draft without saving to cancel.</p>
     <p>Prompts you want to reuse can go in the library as templates and snippets. <strong>Agent files</strong> (<code>⇧⌘A</code>) opens your agents' own instruction files, such as <code>CLAUDE.md</code> and <code>AGENTS.md</code>.</p>
+  </section>
+
+  <section id="troubleshooting">
+    <h2>Troubleshooting</h2>
+    <h3>Ctrl+G still opens the old editor</h3>
+    <p>The agent reads <code>$VISUAL</code> when it starts. Open a new terminal, check that <code>echo $VISUAL</code> prints <code>promptpad --wait</code>, then start the agent again.</p>
+    <h3>The agent gets my prompt back unchanged</h3>
+    <p>The editor command is missing <code>--wait</code>, so it exits before you write. Add <code>--wait</code> to <code>$VISUAL</code>.</p>
+    <h3>command not found: promptpad</h3>
+    <p>The <code>promptpad</code> command comes with the Homebrew install. With the DMG, use the full path: <code>/Applications/PromptPad.app/Contents/MacOS/promptpad --wait</code>.</p>
   </section>
 </main>
 <footer class="light-foot">

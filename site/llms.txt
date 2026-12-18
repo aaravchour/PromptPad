@@ -1,0 +1,16 @@
+# PromptPad
+
+> PromptPad is a free, open-source (MIT) native Markdown editor for writing prompts to terminal coding agents: Claude Code, Codex CLI, Gemini CLI and OpenCode. The agent opens it as its external editor ($VISUAL) when you press Ctrl+G (Ctrl+X then E in OpenCode); "Save and return" (Shift+Command+Return) sends the finished prompt back. It makes no AI calls and no network requests.
+
+- Platforms: macOS 11+ (universal: Apple Silicon and Intel). Windows and Linux preview builds, not yet tested by hand.
+- Install: `brew install --cask aaravchour/tap/promptpad`, or the universal DMG from GitHub Releases. Not notarised yet: on first launch choose Open Anyway in System Settings > Privacy & Security.
+- Setup: add `export VISUAL="promptpad --wait"` to ~/.zshrc and open a new terminal. With the DMG, use `/Applications/PromptPad.app/Contents/MacOS/promptpad --wait`. `--wait` keeps the command running until Save and return, so the agent reads back the finished prompt.
+- Features: Markdown highlighting, heading outline, find and replace, Write / Preview / Split views, a prompt library with folders, templates and snippets, an "Agent files" view for CLAUDE.md and AGENTS.md, draft backup, atomic saves.
+- Price: free. No account.
+
+## Docs
+
+- [Home page](https://aaravchour.github.io/PromptPad/): what it does, demo video, FAQ
+- [Setup for each agent](https://aaravchour.github.io/PromptPad/setup.html): install, $VISUAL, keys per agent, troubleshooting
+- [Source code and README](https://github.com/aaravchour/PromptPad)
+- [Releases and downloads](https://github.com/aaravchour/PromptPad/releases/latest)
