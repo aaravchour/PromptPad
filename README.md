@@ -5,7 +5,7 @@
 [![Latest release](https://img.shields.io/github/v/release/aaravchour/PromptPad?include_prereleases)](https://github.com/aaravchour/PromptPad/releases)
 [![Build and test](https://github.com/aaravchour/PromptPad/actions/workflows/build.yml/badge.svg)](https://github.com/aaravchour/PromptPad/actions/workflows/build.yml)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
-![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-lightgrey)
+![macOS 11+, Apple Silicon and Intel](https://img.shields.io/badge/macOS-11%2B%20universal-lightgrey)
 
 Writing a 40-line prompt in a one-line terminal input is painful. PromptPad is the editor that opens when your agent asks for one: write comfortably in Markdown, press **Save and return**, and the text goes straight back to the agent.
 
@@ -15,7 +15,7 @@ It never calls AI, makes no network requests, has no telemetry and needs no acco
 
 ## Quick start
 
-1. Build the app (see **Build from source** below) or download a release, and move `PromptPad.app` to `/Applications`. Builds are not notarised; if macOS refuses to open one, right-click the app and choose **Open**.
+1. Download `PromptPad-…-macos-universal.dmg` from the [latest release](https://github.com/aaravchour/PromptPad/releases/latest) (Apple Silicon and Intel, macOS 11 or later), open it and drag **PromptPad** to **Applications**. The app is not notarised yet, so the first launch is blocked: open **System Settings › Privacy & Security**, scroll down and choose **Open Anyway** next to the PromptPad message, then confirm. You only do this once. You can also build it yourself (see **Build from source** below).
 2. Make PromptPad your external editor (add this to `~/.zshrc`):
 
    ```sh
@@ -54,7 +54,7 @@ PromptPad makes no network requests and has no telemetry or account. Drafts, tem
 
 **Which agents does it work with?** Any tool that launches `$VISUAL` or `$EDITOR` and waits for it to exit. For anything else, Copy entire prompt works everywhere.
 
-**Windows or Linux?** CI builds and tests the code on macOS, Ubuntu and Windows, but only macOS on Apple Silicon has been run by hand. On Windows a second launch opens a second window instead of reusing the running one.
+**Windows or Linux?** Each release has preview builds: a zip with `PromptPad.exe` for 64-bit Windows, and a tarball for 64-bit Linux, which needs GTK 3 installed. CI builds and tests them, but only macOS has been run by hand. On Windows a second launch opens a second window instead of reusing the running one.
 
 ## Use the editor
 
@@ -103,7 +103,7 @@ cargo run --release
 cargo test
 ```
 
-To make an Apple Silicon app bundle, run `scripts/package-macos.sh`. It creates `dist/PromptPad.app` and signs it ad hoc. With Xcode 26 or later installed, the app gets its Liquid Glass icon; otherwise it uses a static version. It is not notarised or Developer ID signed.
+To make the macOS app, run `scripts/package-macos.sh`. It builds for Apple Silicon and Intel, combines them into one universal `dist/PromptPad.app`, signs it ad hoc and wraps it in `dist/PromptPad-<version>-macos-universal.dmg`. With Xcode 26 or later installed, the app gets its Liquid Glass icon; otherwise it uses a static version. It is not notarised or Developer ID signed.
 
 On Linux, install the GTK 3, xkbcommon, Wayland and XCB development headers first; the [CI workflow](.github/workflows/build.yml) lists the Ubuntu package names. A CI build does not establish a native manual pass or a distributable binary.
 
