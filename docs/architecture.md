@@ -18,6 +18,8 @@ The editor uses a cached layouter: `markdown::highlight` builds a coloured `Layo
 
 Theme colours live in `theme.rs`. Light and dark palettes are installed once and egui follows the system appearance unless the user picks one. On macOS the San Francisco system fonts are loaded from `/System/Library/Fonts`, with egui's embedded fonts as fallback for missing glyphs.
 
+The app icon is a Markdown `#` beside a text caret. `assets/PromptPad.icon` is the layered Icon Composer source: `scripts/package-macos.sh` compiles it with Xcode's `actool` into `Assets.car`, which macOS 26 and later draw as a Liquid Glass icon that follows light, dark and tinted appearances, plus `PromptPad.icns` for older systems. Without Xcode 26 or later the script copies the checked-in `assets/PromptPad.icns`, a static render of the same icon. Windows and Linux use `assets/icon-256.png`, rendered from the flat `assets/icon.svg`, as the window icon; on macOS no window icon is set, so the bundle icon stays in the Dock.
+
 ## Files
 
 `fileio.rs` validates UTF-8 without NUL, strips and remembers a UTF-8 BOM, and hashes the raw bytes with SHA-256. Saving refuses symbolic-link and read-only destinations, checks the expected disk hash, writes a temporary file in the same directory, checks the hash again immediately before the rename, and renames over the target. A concurrent writer can still race after that final check; there is no cross-process file lock. The open documents' modification time and size are polled every 1.5 seconds and confirmed by hash before the external-change banner appears.

@@ -103,7 +103,7 @@ cargo run --release
 cargo test
 ```
 
-To make an Apple Silicon app bundle, run `scripts/package-macos.sh`. It creates `dist/PromptPad.app` and signs it ad hoc. It is not notarised or Developer ID signed.
+To make an Apple Silicon app bundle, run `scripts/package-macos.sh`. It creates `dist/PromptPad.app` and signs it ad hoc. With Xcode 26 or later installed, the app gets its Liquid Glass icon; otherwise it uses a static version. It is not notarised or Developer ID signed.
 
 On Linux, install the GTK 3, xkbcommon, Wayland and XCB development headers first; the [CI workflow](.github/workflows/build.yml) lists the Ubuntu package names. A CI build does not establish a native manual pass or a distributable binary.
 
