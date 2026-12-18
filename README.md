@@ -1,6 +1,8 @@
 # PromptPad
 
-**A native, offline editor for writing long prompts to Claude Code, Codex and other coding agents.**
+**A native, offline editor for writing long prompts to any coding agent: Claude Code, Codex, Gemini CLI, OpenCode and anything that opens `$VISUAL`.**
+
+[Website](https://aaravchour.github.io/PromptPad/) · [Setup for each agent](https://aaravchour.github.io/PromptPad/setup.html) · [Download](https://github.com/aaravchour/PromptPad/releases/latest)
 
 [![Latest release](https://img.shields.io/github/v/release/aaravchour/PromptPad?include_prereleases)](https://github.com/aaravchour/PromptPad/releases)
 [![Build and test](https://github.com/aaravchour/PromptPad/actions/workflows/build.yml/badge.svg)](https://github.com/aaravchour/PromptPad/actions/workflows/build.yml)
@@ -15,14 +17,16 @@ It never calls AI, makes no network requests, has no telemetry and needs no acco
 
 ## Quick start
 
-1. Download `PromptPad-…-macos-universal.dmg` from the [latest release](https://github.com/aaravchour/PromptPad/releases/latest) (Apple Silicon and Intel, macOS 11 or later), open it and drag **PromptPad** to **Applications**. The app is not notarised yet, so the first launch is blocked: open **System Settings › Privacy & Security**, scroll down and choose **Open Anyway** next to the PromptPad message, then confirm. You only do this once. You can also build it yourself (see **Build from source** below).
+1. Install with Homebrew: `brew install --cask aaravchour/tap/promptpad`. Or download `PromptPad-…-macos-universal.dmg` from the [latest release](https://github.com/aaravchour/PromptPad/releases/latest) (Apple Silicon and Intel, macOS 11 or later), open it and drag **PromptPad** to **Applications**. The app is not notarised yet, so the first launch is blocked: open **System Settings › Privacy & Security**, scroll down and choose **Open Anyway** next to the PromptPad message, then confirm. You only do this once. You can also build it yourself (see **Build from source** below).
 2. Make PromptPad your external editor (add this to `~/.zshrc`):
 
    ```sh
    export VISUAL="/Applications/PromptPad.app/Contents/MacOS/promptpad --wait"
    ```
 
-3. In your agent, use its "edit prompt in external editor" key (in Claude Code, `Ctrl+G`). Write the prompt, then press **Save and return** in the banner above the editor (`Shift+Cmd+Return`).
+   With Homebrew, `export VISUAL="promptpad --wait"` is enough.
+
+3. In your agent, use its "edit prompt in external editor" key (`Ctrl+G` in Claude Code, Codex and Gemini CLI; `Ctrl+X` then `E` in OpenCode). Write the prompt, then press **Save and return** in the banner above the editor (`Shift+Cmd+Return`).
 
 Any tool that opens `$VISUAL` or `$EDITOR` and waits for it works the same way, including `git commit`. You can also skip the setup entirely: write in PromptPad and use **Copy entire prompt** (`Cmd+Return`).
 

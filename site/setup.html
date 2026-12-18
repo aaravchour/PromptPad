@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use PromptPad as the external editor for Claude Code, Codex, Gemini CLI and OpenCode</title>
+<meta name="description" content="How to set PromptPad as the editor that opens when you press Ctrl+G in Claude Code, Codex CLI or Gemini CLI, or Ctrl+X E in OpenCode. One line of setup with $VISUAL.">
+<meta property="og:title" content="Set up PromptPad as your coding agent's external editor">
+<meta property="og:description" content="Ctrl+G in Claude Code, Codex and Gemini CLI, Ctrl+X E in OpenCode: one line of setup.">
+<meta property="og:image" content="https://aaravchour.github.io/PromptPad/og.png">
+<meta property="og:url" content="https://aaravchour.github.io/PromptPad/setup.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://aaravchour.github.io/PromptPad/setup.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><img src="icon.svg" alt="">PromptPad</a>
+    <nav><a href="./">Home</a><a href="#install">Install</a><a href="#agents">Agents</a><a href="https://github.com/aaravchour/PromptPad">GitHub</a></nav>
+  </header>
+</div>
+<main class="wrap doc">
+  <h1>Use PromptPad as your coding agent's editor</h1>
+  <p>Most terminal coding agents can hand their prompt box to an external editor. PromptPad is a native Markdown editor made for that hand-off: it opens on the prompt, you write, and <strong>Save and return</strong> (<code>⇧⌘↩</code>) sends the text back. Setup is one environment variable.</p>
+
+  <section id="install">
+    <h2>1. Install</h2>
+    <p><strong>Homebrew:</strong></p>
+    <pre>brew install --cask aaravchour/tap/promptpad</pre>
+    <p><strong>Or download</strong> the <a href="https://github.com/aaravchour/PromptPad/releases/latest">universal DMG</a> (macOS 11+, Apple Silicon and Intel) and drag PromptPad to Applications.</p>
+    <p>PromptPad isn't notarised yet. The first time you open it, macOS blocks it: open System Settings › Privacy &amp; Security and choose <strong>Open Anyway</strong>. You only do this once.</p>
+  </section>
+
+  <section>
+    <h2>2. Make it your editor</h2>
+    <p>Add one line to <code>~/.zshrc</code> (or <code>~/.bashrc</code>), then open a new terminal. With Homebrew:</p>
+    <pre>export VISUAL="promptpad --wait"</pre>
+    <p>With the DMG:</p>
+    <pre>export VISUAL="/Applications/PromptPad.app/Contents/MacOS/promptpad --wait"</pre>
+    <p><code>--wait</code> matters: the agent reads the prompt back only after the editor finishes, and PromptPad finishes when you press Save and return. Some tools read <code>$EDITOR</code> instead of <code>$VISUAL</code>; set both to the same value if yours does.</p>
+  </section>
+
+  <section id="agents">
+    <h2>3. Open it from your agent</h2>
+    <table>
+      <thead><tr><th>Tool</th><th>Key</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Claude Code</strong></td><td><code>Ctrl+G</code></td><td>Also <code>Ctrl+X Ctrl+E</code>. Reads <code>$VISUAL</code>, then <code>$EDITOR</code>.</td></tr>
+        <tr><td><strong>Codex CLI</strong></td><td><code>Ctrl+G</code></td><td>In the composer. Reads <code>$VISUAL</code>, then <code>$EDITOR</code>.</td></tr>
+        <tr><td><strong>Gemini CLI</strong></td><td><code>Ctrl+G</code></td><td>Older versions use <code>Ctrl+X</code>. Choose the editor with <code>/editor</code> if it doesn't pick up <code>$VISUAL</code>.</td></tr>
+        <tr><td><strong>OpenCode</strong></td><td><code>Ctrl+X</code> then <code>E</code></td><td>Or the <code>/editor</code> command. Set <code>$EDITOR</code> as well.</td></tr>
+        <tr><td><strong>git</strong></td><td><code>git commit</code></td><td>Uses <code>$VISUAL</code> unless <code>core.editor</code> or <code>$GIT_EDITOR</code> is set.</td></tr>
+      </tbody>
+    </table>
+    <p>Keys come from each tool's documentation and can change between versions. Anything else that launches <code>$VISUAL</code> or <code>$EDITOR</code> and waits works the same way. For tools that don't, write in PromptPad and use <strong>Copy entire prompt</strong> (<code>⌘↩</code>).</p>
+  </section>
+
+  <section>
+    <h2>4. Write, then Save and return</h2>
+    <p>A banner above the editor shows that your terminal is waiting. Write in Markdown with live highlighting, jump between headings, and switch to Split to see the rendered preview. Press <strong>Save and return</strong> and the agent continues with your prompt. Close the draft without saving to cancel.</p>
+    <p>Prompts you want to reuse can go in the library as templates and snippets. <strong>Agent files</strong> (<code>⇧⌘A</code>) opens your agents' own instruction files, such as <code>CLAUDE.md</code> and <code>AGENTS.md</code>.</p>
+  </section>
+</main>
+<footer>
+  <div class="wrap">PromptPad is free software under the MIT licence. <a href="./">Home</a> · <a href="https://github.com/aaravchour/PromptPad">Source on GitHub</a> · This site has no trackers or cookies.</div>
+</footer>
+</body>
+</html>
