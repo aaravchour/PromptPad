@@ -4,80 +4,225 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PromptPad: write long prompts for coding agents in a real editor</title>
-<meta name="description" content="A free, native Markdown editor for prompts to any coding agent. Press Ctrl+G in Claude Code, Codex or Gemini CLI, write your prompt, then Save and return. Offline, no AI calls.">
+<meta name="description" content="A free, open-source Markdown editor for prompts to Claude Code, Codex, Gemini CLI and OpenCode. Press Ctrl+G, write, then Save and return sends the prompt back. Offline, no AI calls.">
 <meta property="og:title" content="PromptPad: write long prompts for coding agents in a real editor">
 <meta property="og:description" content="Press Ctrl+G, write your prompt in Markdown, Save and return. Free, open source, offline.">
 <meta property="og:image" content="https://aaravchour.github.io/PromptPad/og.png">
 <meta property="og:url" content="https://aaravchour.github.io/PromptPad/">
-<link rel="canonical" href="https://aaravchour.github.io/PromptPad/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://aaravchour.github.io/PromptPad/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="hero">
+<header class="top">
   <div class="wrap">
-    <header>
-      <a class="brand" href="./"><img src="icon.svg" alt="">PromptPad</a>
-      <nav><a href="#how">How it works</a><a href="#features">Features</a><a href="setup.html">Setup</a><a href="#faq">FAQ</a><a href="https://github.com/aaravchour/PromptPad">GitHub</a></nav>
-    </header>
-    <h1>Write long prompts<br>in a real editor</h1>
-    <p class="lead">Press <strong>Ctrl+G</strong> in Claude Code, Codex or Gemini CLI and your prompt opens in PromptPad. Write in Markdown, then press <strong>Save and return</strong>. It goes straight back to the agent.</p>
-    <div class="cta">
-      <a class="btn primary" href="https://github.com/aaravchour/PromptPad/releases/latest/download/PromptPad-0.3.0-macos-universal.dmg">Download for macOS</a>
-      <a class="btn ghost" href="https://github.com/aaravchour/PromptPad">View on GitHub</a>
-    </div>
-    <p class="small first-run">First launch: macOS blocks apps that aren't notarised yet. Open System Settings › Privacy &amp; Security and choose <strong>Open Anyway</strong>, once.</p>
-    <p class="small">Free and open source (MIT). macOS 11+, Apple Silicon and Intel. Or <code>brew install --cask aaravchour/tap/promptpad</code>. <a href="https://github.com/aaravchour/PromptPad/releases/latest">Windows and Linux previews</a>.</p>
-    <video src="demo.mp4" poster="demo-poster.png" autoplay muted loop playsinline aria-label="PromptPad demo: writing a prompt, previewing it, and pressing Save and return"></video>
+    <a class="brand" href="./"><img src="icon.svg" alt="">PromptPad</a>
+    <nav aria-label="Sections"><a href="#how">How it works</a><a href="#uses">What to write</a><a href="#features">Features</a><a href="setup.html">Setup</a><a href="#faq">FAQ</a></nav>
+    <a class="pill ghost" href="https://github.com/aaravchour/PromptPad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg>Star on GitHub</a>
+    <a class="pill dark" href="https://github.com/aaravchour/PromptPad/releases/latest/download/PromptPad-0.3.0-macos-universal.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download</a>
   </div>
-</div>
+</header>
 
-<main class="wrap">
-  <section id="how">
-    <h2>How it works</h2>
+<main>
+  <div class="hero wrap">
+    <h1>Ctrl+G.<br>Then write it properly.</h1>
+    <p class="lead">The free, open-source Markdown editor for prompts to Claude Code, Codex, Gemini CLI and OpenCode. Write the long prompt here, press Save and return, and it goes straight back to your agent.</p>
+    <div class="cta">
+      <a class="pill dark" href="https://github.com/aaravchour/PromptPad/releases/latest/download/PromptPad-0.3.0-macos-universal.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download for Mac</a>
+    </div>
+    <p class="sub"><span>or <code>brew install --cask aaravchour/tap/promptpad</code></span><a href="https://github.com/aaravchour/PromptPad">open source on GitHub (MIT)</a><a href="https://github.com/aaravchour/PromptPad/releases/latest">Windows and Linux previews</a></p>
+    <p class="firstrun">macOS 11+, Apple Silicon and Intel. Not notarised yet: on first launch choose Open Anyway in System Settings › Privacy &amp; Security.</p>
+
+    <div class="stage">
+      <div class="scene" id="scene" role="img" aria-label="Animation: a prompt typed in a terminal agent, Ctrl+G opens it in PromptPad, the prompt is written in Markdown, and Save and return sends it back to the terminal.">
+        <div class="win term">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>~/shop — agent</b></div>
+          <div class="tbody">
+            <div class="dim">Your coding agent, waiting for a prompt</div>
+            <div class="tbox" id="tbox"><span id="tin"></span><span class="c"></span></div>
+            <div class="thint">Ctrl+G to edit in $VISUAL</div>
+          </div>
+        </div>
+        <div class="keys" id="keys"><kbd>Ctrl</kbd><kbd>G</kbd></div>
+        <div class="win pp" id="pp">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="name">prompt.md</span><span class="seg"><span>Write</span><span>Preview</span><span>Split</span></span></div>
+          <div class="wait">Your terminal is waiting for this prompt.<span class="btn" id="ret">Save and return ⇧⌘↩</span></div>
+          <div class="ed" id="ed">
+            <p><span class="m">#</span> <span class="h">Fix the flaky upload test</span></p>
+            <p><span class="m">##</span> <span class="h">Context</span></p>
+            <p><span class="k">`upload_resumes`</span> fails about 1 in 20 runs on CI.</p>
+            <p><span class="m">-</span> Keep the public API unchanged</p>
+            <p><span class="m">-</span> Add a regression test for the retry</p>
+            <p class="q"><span class="m">&gt;</span> Don't touch the migrations folder.</p>
+            <p><span class="m">##</span> <span class="h">Done when</span></p>
+            <p><span class="m">1.</span> <span class="k">`cargo test`</span> passes 50 runs in a row</p>
+          </div>
+          <div class="status"><i></i><span>Draft backed up</span><span>8 lines · 41 words</span></div>
+        </div>
+      </div>
+      <p class="caption">An animation of the hand-off, with a made-up prompt. The real app is recorded further down.</p>
+    </div>
+  </div>
+
+  <div class="agents">
+    <div class="wrap">
+      <p>Works with the agent you already use</p>
+      <ul>
+        <li>Claude Code <kbd>Ctrl+G</kbd></li>
+        <li>Codex <kbd>Ctrl+G</kbd></li>
+        <li>Gemini CLI <kbd>Ctrl+G</kbd></li>
+        <li>OpenCode <kbd>Ctrl+X E</kbd></li>
+        <li>git <kbd>commit</kbd></li>
+        <li>anything that opens <kbd>$VISUAL</kbd></li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="how" class="wrap">
+    <p class="eyebrow">HOW IT WORKS</p>
+    <h2>One key out, one key back</h2>
+    <p class="intro">Your agent already knows how to hand its prompt box to an editor. PromptPad is the editor built for that moment.</p>
     <div class="steps">
-      <div class="card"><h3>Open it from your agent</h3><p>Press Ctrl+G in Claude Code, Codex or Gemini CLI, or Ctrl+X E in OpenCode. git and any tool that opens <code>$VISUAL</code> work too.</p></div>
-      <div class="card"><h3>Write in a real editor</h3><p>Markdown with live highlighting, headings you can jump between, find and replace, and a side-by-side preview.</p></div>
-      <div class="card"><h3>Save and return</h3><p>One button (<strong>⇧⌘↩</strong>) saves the prompt and hands it back. Close the draft to cancel.</p></div>
+      <div class="card"><div class="cap"><kbd>Ctrl</kbd><kbd>G</kbd></div><h3>Open it from your agent</h3><p>The prompt you started opens in PromptPad. A banner shows your terminal is waiting.</p></div>
+      <div class="card"><pre class="mini"><b>##</b> Context
+<b>-</b> Keep the API</pre><h3>Write in Markdown</h3><p>Live highlighting, a heading outline, find and replace, and a side-by-side preview.</p></div>
+      <div class="card"><div class="cap"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>↩</kbd></div><h3>Save and return</h3><p>The prompt goes back to the agent and it carries on. Close the draft to cancel.</p></div>
     </div>
-    <p style="color:var(--muted);margin-top:22px">One line of setup in <code>~/.zshrc</code>:</p>
-    <pre>export VISUAL="/Applications/PromptPad.app/Contents/MacOS/promptpad --wait"</pre>
-    <p style="color:var(--muted);margin-top:14px">Installed with Homebrew? It's just <code>export VISUAL="promptpad --wait"</code>. <a href="setup.html">Setup for each agent</a>.</p>
-    <p style="color:var(--muted);margin-top:14px">Already use <code>code --wait</code> or Vim? PromptPad adds a prompt library with templates and snippets, a heading outline and a side-by-side preview, with Save and return always in view.</p>
+    <div class="setup"><code id="setupline">export VISUAL="promptpad --wait"</code><button class="copy" type="button" data-copy="setupline">Copy</button></div>
+    <p class="center">One line in <code>~/.zshrc</code> after a Homebrew install. Using the DMG or another agent? <a href="setup.html">Setup for each agent</a>.</p>
   </section>
 
-  <section id="features">
-    <h2>Built for long prompts</h2>
-    <div class="grid">
-      <div class="card"><h3>Never lose a prompt</h3><p>Drafts are backed up as you type. Saves are atomic, and PromptPad warns you before overwriting a file that changed on disk.</p></div>
-      <div class="card"><h3>A library of what works</h3><p>Drafts, folders, templates and snippets in a side panel, with search and filters.</p></div>
-      <div class="card"><h3>Your agents' own files</h3><p>Agent files finds the instruction Markdown of the agents on your Mac, like CLAUDE.md and AGENTS.md, and opens them in one place.</p></div>
-      <div class="card"><h3>Private by design</h3><p>No AI calls, no network requests, no telemetry, no account. Prompts stay plain UTF-8 files.</p></div>
-      <div class="card"><h3>Native and small</h3><p>A single Rust binary of about 10 MB. No web view, no Electron.</p></div>
-      <div class="card"><h3>Keyboard first</h3><p>A command palette, quick prompt switcher, heading outline and section moves, all with shortcuts.</p></div>
+  <section class="wrap">
+    <p class="eyebrow">THE REAL APP</p>
+    <h2>The real app, recorded</h2>
+    <p class="intro">Twenty seconds from a blank prompt to Save and return, rendered from the app itself.</p>
+    <div class="video"><video src="demo.mp4" poster="demo-poster.png" controls muted loop playsinline preload="none" aria-label="PromptPad demo: writing a prompt, previewing it side by side, and pressing Save and return"></video></div>
+  </section>
+
+  <section id="uses" class="wrap">
+    <p class="eyebrow">WHAT TO WRITE</p>
+    <h2>The prompts that don't fit in one line</h2>
+    <p class="intro">Anything with structure: context, constraints and a clear finish line.</p>
+    <div class="uses">
+      <div class="card use"><h3>Bug reports</h3><p>Repro steps, what you expected and what happened.</p><pre><b>##</b> Steps
+1. Upload a 2 GB file
+2. Drop the connection at 50%
+<b>##</b> Expected: resume, not restart</pre></div>
+      <div class="card use"><h3>Feature specs</h3><p>Scope, edge cases and what "done" means.</p><pre><b>#</b> Add CSV export to Reports
+<b>-</b> Same columns as the table
+<b>-</b> Dates in ISO 8601
+<b>##</b> Out of scope: Excel</pre></div>
+      <div class="card use"><h3>Refactor plans</h3><p>What may change and what must not.</p><pre><b>&gt;</b> Keep the public API.
+<b>&gt;</b> Don't touch migrations/.
+Move retry logic into queue.rs</pre></div>
+      <div class="card use"><h3>Reusable checklists</h3><p>Save a review or release checklist as a template and reuse it from the library.</p><pre><b>##</b> Before you open the PR
+<b>- [ ]</b> Tests pass
+<b>- [ ]</b> No new warnings</pre></div>
+      <div class="card use"><h3>Agent instructions</h3><p>Agent files opens CLAUDE.md, AGENTS.md and other agents' rules in one place.</p><pre>~/.claude/CLAUDE.md
+~/.codex/AGENTS.md
+./GEMINI.md</pre></div>
+      <div class="card use"><h3>Commit messages</h3><p>git uses $VISUAL too, so long commit messages get the same editor.</p><pre>Fix resumable uploads after a drop
+
+The retry worker now keeps the
+offset instead of starting over.</pre></div>
     </div>
-    <img class="shot" src="library.png" alt="PromptPad with its library of folders, prompts and templates beside the editor" loading="lazy">
+    <p class="note">Examples with made-up projects.</p>
   </section>
 
-  <section>
-    <h2>Works with your agent</h2>
-    <p style="color:var(--muted);margin:0">Anything that launches <code>$VISUAL</code> or <code>$EDITOR</code> and waits. Agent files also knows these agents' instruction files:</p>
-    <div class="agents"><span>Claude Code</span><span>Codex</span><span>Gemini CLI</span><span>Cursor</span><span>OpenCode</span><span>Amp</span><span>Windsurf</span><span>Qwen Code</span><span>Kiro</span><span>Cline</span><span>Hermes Agent</span></div>
+  <section id="features" class="wrap">
+    <p class="eyebrow">FEATURES</p>
+    <h2>Small, native and careful with your words</h2>
+    <p class="intro">Built for the prompt you spent ten minutes on.</p>
+    <div class="feat">
+      <ul>
+        <li><b>Never lose a prompt</b><span>Drafts are backed up as you type. Saves are atomic, and it warns you before overwriting a file that changed on disk.</span></li>
+        <li><b>A library of what works</b><span>Drafts, folders, templates and snippets beside the editor, with search and filters.</span></li>
+        <li><b>Keyboard first</b><span>A command palette, quick prompt switcher, heading outline and section moves.</span></li>
+        <li><b>Private by design</b><span>No AI calls, no network requests, no telemetry, no account. Prompts stay plain UTF-8 files.</span></li>
+      </ul>
+      <img src="library.png" alt="PromptPad with its library of folders, prompts and templates beside the editor" loading="lazy" width="1800" height="1125">
+    </div>
   </section>
 
-  <section id="faq">
-    <h2>FAQ</h2>
-    <details><summary>Does PromptPad use AI?</summary><p>No. It's an editor. It never calls a model and makes no network requests. Your agent does the AI part.</p></details>
-    <details><summary>macOS says it can't open the app</summary><p>PromptPad isn't notarised yet. After the first attempt, open System Settings › Privacy & Security and choose Open Anyway next to the PromptPad message. You only need to do this once.</p></details>
-    <details><summary>Why not VS Code or Vim?</summary><p>You can use them. PromptPad opens instantly to a blank prompt, keeps Save and return in view, and keeps your reusable prompts and templates in one place.</p></details>
-    <details><summary>Windows and Linux?</summary><p>Each release includes preview builds. CI builds and tests them, but they haven't been tried by hand yet. Linux needs GTK 3.</p></details>
+  <section class="wrap">
+    <div class="facts">
+      <div><b>10 MB</b><span>one native binary</span></div>
+      <div><b>0</b><span>network requests</span></div>
+      <div><b>MIT</b><span>free and open source</span></div>
+      <div><b>3</b><span>platforms: macOS, plus Windows and Linux previews</span></div>
+    </div>
   </section>
+
+  <section id="faq" class="wrap">
+    <p class="eyebrow">FAQ</p>
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Does PromptPad use AI?</summary><p>No. It's an editor. It never calls a model and makes no network requests. Your agent does the AI part.</p></details>
+      <details><summary>macOS says it can't open the app</summary><p>PromptPad isn't notarised yet. After the first attempt, open System Settings › Privacy &amp; Security and choose Open Anyway next to the PromptPad message. You only do this once.</p></details>
+      <details><summary>Why not VS Code or Vim?</summary><p>They work, with <code>code --wait</code> or plain <code>vim</code>. PromptPad adds a prompt library with templates and snippets, a heading outline and a side-by-side preview, and keeps Save and return in view.</p></details>
+      <details><summary>Which agents does it work with?</summary><p>Anything that opens <code>$VISUAL</code> or <code>$EDITOR</code> and waits: Claude Code, Codex, Gemini CLI, OpenCode, git and more. For anything else, write in PromptPad and use Copy entire prompt (⌘↩). <a href="setup.html">Setup for each agent</a>.</p></details>
+      <details><summary>Windows and Linux?</summary><p>Each release includes preview builds. CI builds and tests them, but they haven't been tried by hand yet. Linux needs GTK 3.</p></details>
+    </div>
+  </section>
+
+  <div class="end">
+    <h2>Your next long prompt starts with Ctrl+G</h2>
+    <p>Free, open source and offline. About a minute to set up.</p>
+    <div class="cta">
+      <a class="pill dark" href="https://github.com/aaravchour/PromptPad/releases/latest/download/PromptPad-0.3.0-macos-universal.dmg">Download for Mac</a>
+      <a class="pill ghost" href="https://github.com/aaravchour/PromptPad">View on GitHub</a>
+    </div>
+    <p class="sub"><span>or <code>brew install --cask aaravchour/tap/promptpad</code></span></p>
+  </div>
 </main>
 
 <footer>
-  <div class="wrap">PromptPad is free software under the MIT licence. <a href="https://github.com/aaravchour/PromptPad">Source on GitHub</a> · <a href="https://github.com/aaravchour/PromptPad/releases">Releases</a> · This site has no trackers or cookies.</div>
+  <div class="wrap"><span>PromptPad is free software under the MIT licence. This site has no trackers or cookies.</span><span><a href="setup.html">Setup</a> · <a href="https://github.com/aaravchour/PromptPad">Source</a> · <a href="https://github.com/aaravchour/PromptPad/releases">Releases</a></span></div>
 </footer>
+
+<script>
+{
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('button[data-copy]'); if (!b) return;
+    const text = document.getElementById(b.dataset.copy).textContent;
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Select it'; }
+    setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+  });
+
+  const scene = document.getElementById('scene');
+  const tin = document.getElementById('tin');
+  const keys = document.getElementById('keys');
+  const ret = document.getElementById('ret');
+  const lines = [...document.querySelectorAll('#ed p')];
+  const status = document.querySelector('.status span');
+  const start = 'Fix the flaky upload test';
+  const back = '# Fix the flaky upload test\n## Context\n`upload_resumes` fails about 1 in 20 runs…  [+5 lines]';
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const finalState = () => { scene.classList.add('open'); lines.forEach(l => l.classList.add('on')); tin.textContent = start; };
+  if (still.matches) { finalState(); }
+  else {
+    let timers = [];
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const run = () => {
+      timers.forEach(clearTimeout); timers = [];
+      scene.classList.remove('open'); keys.classList.remove('on'); ret.classList.remove('press');
+      lines.forEach(l => l.classList.remove('on')); tin.textContent = ''; status.textContent = 'Draft backed up';
+      [...start].forEach((ch, i) => at(300 + i * 55, () => { tin.textContent += ch; }));
+      at(2000, () => keys.classList.add('on'));
+      at(2700, () => { keys.classList.remove('on'); scene.classList.add('open'); });
+      lines.forEach((l, i) => at(3300 + i * 420, () => l.classList.add('on')));
+      at(7200, () => ret.classList.add('press'));
+      at(7450, () => { ret.classList.remove('press'); status.textContent = 'Saved to file'; });
+      at(7900, () => { scene.classList.remove('open'); tin.textContent = back; });
+      at(11500, run);
+    };
+    const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) run(); else { timers.forEach(clearTimeout); timers = []; finalState(); } });
+    io.observe(scene);
+  }
+}
+</script>
 </body>
 </html>
