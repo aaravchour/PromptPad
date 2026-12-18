@@ -1,5 +1,22 @@
 # Release-build measurements
 
+## Rust rewrite (0.3.0), 17 December 2026
+
+Measured on an Apple M5 Mac with the `release` profile (thin LTO, one codegen unit, stripped), eframe 0.38.1 on the glow (OpenGL) renderer. Each figure is one sample with a temporary profile, read with macOS `footprint` about 4 seconds after launch.
+
+| Measure | Result |
+| --- | ---: |
+| Release binary (`target/release/promptpad`) | 10.3 MB |
+| `PromptPad.app` bundle | 10.4 MB, no bundled frameworks |
+| Blank editor, physical footprint | about 130 MB |
+| One 100,000-character Markdown prompt, physical footprint | about 160 MB |
+
+Most of the blank-editor footprint is graphics memory, not application data: about 42 MB of OpenGL driver allocations, 29 MB of IOSurface window back buffers at 2× scale, and 8 MB of IOAccelerator memory. The same build on egui's default wgpu renderer measured about 142 MB with a 14.7 MB binary, so glow was chosen. That is still five to six times the Qt build's 24 MB below. This is the main cost of the rewrite, and it comes from drawing through the GPU rather than from the document model.
+
+Startup-to-editable time and input-to-paint latency have **not** yet been measured for the Rust build; the Qt harness (`promptpad_perf`) was removed with the C++ sources. After each edit egui highlights and lays out the whole document again; between edits the highlight job and galley are cached. Very large single documents may therefore feel slower to type in than in Scintilla, which only lays out visible lines. Measure before claiming parity.
+
+The sections below are historical measurements of the C++/Qt build (0.2.0 and earlier) and do not describe the current code.
+
 ## Window management and Preview return, 25 September 2026
 
 The same Release preset, Apple M5 Mac, Qt 6.11.2 and `promptpad_perf` harness were used after the window-management change. These are one warm-cache sample per workload, so small differences from the earlier Figma-refactor section are not evidence of a speedup or regression. The offscreen platform includes Qt layout and Scintilla paint events but cannot validate native dragging or display latency; the Cocoa samples run a real native window. Physical footprint uses macOS `task_vm_info.phys_footprint` in decimal MB.
