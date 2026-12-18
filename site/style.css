@@ -44,3 +44,4 @@ th{color:var(--muted);font-weight:600}
 .doc p,.doc li{color:var(--muted)}
 .doc strong,.doc code{color:var(--text)}
 code{font:0.92em ui-monospace,SFMono-Regular,Menlo,monospace}
+.small.first-run{margin-top:16px;color:var(--accent2)}

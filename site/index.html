@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PromptPad: the external editor for coding agents</title>
+<title>PromptPad: write long prompts for coding agents in a real editor</title>
 <meta name="description" content="A free, native Markdown editor for prompts to any coding agent. Press Ctrl+G in Claude Code, Codex or Gemini CLI, write your prompt, then Save and return. Offline, no AI calls.">
-<meta property="og:title" content="PromptPad: the external editor for coding agents">
+<meta property="og:title" content="PromptPad: write long prompts for coding agents in a real editor">
 <meta property="og:description" content="Press Ctrl+G, write your prompt in Markdown, Save and return. Free, open source, offline.">
 <meta property="og:image" content="https://aaravchour.github.io/PromptPad/og.png">
 <meta property="og:url" content="https://aaravchour.github.io/PromptPad/">
@@ -22,12 +22,13 @@
       <a class="brand" href="./"><img src="icon.svg" alt="">PromptPad</a>
       <nav><a href="#how">How it works</a><a href="#features">Features</a><a href="setup.html">Setup</a><a href="#faq">FAQ</a><a href="https://github.com/aaravchour/PromptPad">GitHub</a></nav>
     </header>
-    <h1>The external editor<br>for coding agents</h1>
-    <p class="lead">Press <strong>Ctrl+G</strong> in Claude Code, Codex or Gemini CLI, write your prompt in Markdown, then press <strong>Save and return</strong>. It goes straight back to the agent.</p>
+    <h1>Write long prompts<br>in a real editor</h1>
+    <p class="lead">Press <strong>Ctrl+G</strong> in Claude Code, Codex or Gemini CLI and your prompt opens in PromptPad. Write in Markdown, then press <strong>Save and return</strong>. It goes straight back to the agent.</p>
     <div class="cta">
       <a class="btn primary" href="https://github.com/aaravchour/PromptPad/releases/latest/download/PromptPad-0.3.0-macos-universal.dmg">Download for macOS</a>
       <a class="btn ghost" href="https://github.com/aaravchour/PromptPad">View on GitHub</a>
     </div>
+    <p class="small first-run">First launch: macOS blocks apps that aren't notarised yet. Open System Settings › Privacy &amp; Security and choose <strong>Open Anyway</strong>, once.</p>
     <p class="small">Free and open source (MIT). macOS 11+, Apple Silicon and Intel. Or <code>brew install --cask aaravchour/tap/promptpad</code>. <a href="https://github.com/aaravchour/PromptPad/releases/latest">Windows and Linux previews</a>.</p>
     <video src="demo.mp4" poster="demo-poster.png" autoplay muted loop playsinline aria-label="PromptPad demo: writing a prompt, previewing it, and pressing Save and return"></video>
   </div>
@@ -44,6 +45,7 @@
     <p style="color:var(--muted);margin-top:22px">One line of setup in <code>~/.zshrc</code>:</p>
     <pre>export VISUAL="/Applications/PromptPad.app/Contents/MacOS/promptpad --wait"</pre>
     <p style="color:var(--muted);margin-top:14px">Installed with Homebrew? It's just <code>export VISUAL="promptpad --wait"</code>. <a href="setup.html">Setup for each agent</a>.</p>
+    <p style="color:var(--muted);margin-top:14px">Already use <code>code --wait</code> or Vim? PromptPad adds a prompt library with templates and snippets, a heading outline and a side-by-side preview, with Save and return always in view.</p>
   </section>
 
   <section id="features">
