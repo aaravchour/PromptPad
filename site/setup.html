@@ -15,12 +15,14 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-  <header>
+<header class="top">
+  <div class="wrap">
     <a class="brand" href="./"><img src="icon.svg" alt="">PromptPad</a>
-    <nav><a href="./">Home</a><a href="#install">Install</a><a href="#agents">Agents</a><a href="https://github.com/aaravchour/PromptPad">GitHub</a></nav>
-  </header>
-</div>
+    <nav aria-label="Sections"><a href="./">Home</a><a href="#install">Install</a><a href="#agents">Agents</a><a href="./#faq">FAQ</a></nav>
+    <a class="pill ghost" href="https://github.com/aaravchour/PromptPad">Star on GitHub</a>
+    <a class="pill dark" href="https://github.com/aaravchour/PromptPad/releases/latest/download/PromptPad-0.3.0-macos-universal.dmg">Download</a>
+  </div>
+</header>
 <main class="wrap doc">
   <h1>Use PromptPad as your coding agent's editor</h1>
   <p>Most terminal coding agents can hand their prompt box to an external editor. PromptPad is a native Markdown editor made for that hand-off: it opens on the prompt, you write, and <strong>Save and return</strong> (<code>⇧⌘↩</code>) sends the text back. Setup is one environment variable.</p>
@@ -44,7 +46,7 @@
 
   <section id="agents">
     <h2>3. Open it from your agent</h2>
-    <table>
+    <div class="tablewrap"><table>
       <thead><tr><th>Tool</th><th>Key</th><th>Notes</th></tr></thead>
       <tbody>
         <tr><td><strong>Claude Code</strong></td><td><code>Ctrl+G</code></td><td>Also <code>Ctrl+X Ctrl+E</code>. Reads <code>$VISUAL</code>, then <code>$EDITOR</code>.</td></tr>
@@ -53,7 +55,7 @@
         <tr><td><strong>OpenCode</strong></td><td><code>Ctrl+X</code> then <code>E</code></td><td>Or the <code>/editor</code> command. Set <code>$EDITOR</code> as well.</td></tr>
         <tr><td><strong>git</strong></td><td><code>git commit</code></td><td>Uses <code>$VISUAL</code> unless <code>core.editor</code> or <code>$GIT_EDITOR</code> is set.</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p>Keys come from each tool's documentation and can change between versions. Anything else that launches <code>$VISUAL</code> or <code>$EDITOR</code> and waits works the same way. For tools that don't, write in PromptPad and use <strong>Copy entire prompt</strong> (<code>⌘↩</code>).</p>
   </section>
 
@@ -63,8 +65,8 @@
     <p>Prompts you want to reuse can go in the library as templates and snippets. <strong>Agent files</strong> (<code>⇧⌘A</code>) opens your agents' own instruction files, such as <code>CLAUDE.md</code> and <code>AGENTS.md</code>.</p>
   </section>
 </main>
-<footer>
-  <div class="wrap">PromptPad is free software under the MIT licence. <a href="./">Home</a> · <a href="https://github.com/aaravchour/PromptPad">Source on GitHub</a> · This site has no trackers or cookies.</div>
+<footer class="light-foot">
+  <div class="wrap"><span>PromptPad is free software under the MIT licence. This site has no trackers or cookies.</span><span><a href="./">Home</a> · <a href="https://github.com/aaravchour/PromptPad">Source</a> · <a href="https://github.com/aaravchour/PromptPad/releases">Releases</a></span></div>
 </footer>
 </body>
 </html>
