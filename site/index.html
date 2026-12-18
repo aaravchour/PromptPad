@@ -4,16 +4,172 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PromptPad: write long prompts for coding agents in a real editor</title>
-<meta name="description" content="A free, open-source Markdown editor for prompts to Claude Code, Codex, Gemini CLI and OpenCode. Press Ctrl+G, write, then Save and return sends the prompt back. Offline, no AI calls.">
+<meta name="description" content="Free, open-source Markdown editor for prompts to Claude Code, Codex, Gemini CLI and OpenCode. Press Ctrl+G, write, then Save and return. No AI calls.">
 <meta property="og:title" content="PromptPad: write long prompts for coding agents in a real editor">
 <meta property="og:description" content="Press Ctrl+G, write your prompt in Markdown, Save and return. Free, open source, offline.">
 <meta property="og:image" content="https://aaravchour.github.io/PromptPad/og.png">
 <meta property="og:url" content="https://aaravchour.github.io/PromptPad/">
-<meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="PromptPad">
+<meta property="og:type" content="website">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PromptPad: a Markdown editor window with a prompt and a Save and return button">
+<meta name="twitter:title" content="PromptPad: write long prompts for coding agents in a real editor">
+<meta name="twitter:description" content="Press Ctrl+G, write your prompt in Markdown, Save and return. Free, open source, offline.">
+<meta name="twitter:image" content="https://aaravchour.github.io/PromptPad/og.png">
+<meta name="theme-color" content="#f7f5fb">
 <link rel="canonical" href="https://aaravchour.github.io/PromptPad/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=2">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://aaravchour.github.io/PromptPad/#site",
+   "name": "PromptPad",
+   "url": "https://aaravchour.github.io/PromptPad/",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://aaravchour.github.io/PromptPad/#app",
+   "name": "PromptPad",
+   "description": "A native Markdown editor for writing prompts to terminal coding agents. Coding agents open it as their external editor ($VISUAL) with Ctrl+G; Save and return sends the prompt back.",
+   "url": "https://aaravchour.github.io/PromptPad/",
+   "applicationCategory": "DeveloperApplication",
+   "applicationSubCategory": "Text editor",
+   "operatingSystem": "macOS 11 or later; Windows and Linux (preview builds)",
+   "softwareVersion": "0.3.0",
+   "downloadUrl": "https://github.com/aaravchour/PromptPad/releases/latest/download/PromptPad-0.3.0-macos-universal.dmg",
+   "installUrl": "https://aaravchour.github.io/PromptPad/setup.html",
+   "license": "https://opensource.org/licenses/MIT",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "image": "https://aaravchour.github.io/PromptPad/og.png",
+   "screenshot": "https://aaravchour.github.io/PromptPad/library.png",
+   "codeRepository": "https://github.com/aaravchour/PromptPad",
+   "sameAs": [
+    "https://github.com/aaravchour/PromptPad"
+   ],
+   "author": {
+    "@type": "Person",
+    "name": "aaravchour",
+    "url": "https://github.com/aaravchour"
+   },
+   "featureList": [
+    "Opens from Claude Code, Codex CLI and Gemini CLI with Ctrl+G, and from OpenCode with Ctrl+X E",
+    "Save and return sends the prompt back to the waiting agent",
+    "Markdown highlighting, heading outline, find and replace, side-by-side preview",
+    "Prompt library with folders, templates and snippets",
+    "Draft backup, atomic saves and external-change checks",
+    "No AI calls, no network requests, no telemetry"
+   ]
+  },
+  {
+   "@type": "VideoObject",
+   "name": "PromptPad demo: write a prompt and Save and return",
+   "description": "Writing a prompt in PromptPad, previewing it side by side, and pressing Save and return.",
+   "thumbnailUrl": "https://aaravchour.github.io/PromptPad/demo-poster.png",
+   "contentUrl": "https://aaravchour.github.io/PromptPad/demo.mp4",
+   "uploadDate": "2026-12-18",
+   "duration": "PT20S"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://aaravchour.github.io/PromptPad/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is PromptPad?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "PromptPad is a free, open-source Markdown editor for writing prompts to terminal coding agents such as Claude Code, Codex CLI, Gemini CLI and OpenCode. When your agent opens an external editor, PromptPad shows the prompt, and Save and return sends it back. It's a native app for macOS, with Windows and Linux previews."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I write a long prompt for Claude Code in an external editor?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Press Ctrl+G in Claude Code's prompt box. It opens the editor named in $VISUAL (or $EDITOR) with what you've typed so far. Add export VISUAL=\"promptpad --wait\" to ~/.zshrc and Ctrl+G opens PromptPad. Save and return puts the finished prompt back in Claude Code."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I change which editor Ctrl+G opens?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Set the VISUAL environment variable in your shell profile, then open a new terminal. Claude Code and Codex CLI read $VISUAL, then $EDITOR. Gemini CLI also lets you choose with /editor. Setup for each agent."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does the editor command need --wait?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Agents read the prompt file back when the editor command exits. --wait keeps promptpad running until you press Save and return or close the draft, so the agent gets the finished text instead of the original."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does PromptPad use AI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It's an editor. It never calls a model and makes no network requests. Your agent does the AI part."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which agents does it work with?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Anything that opens $VISUAL or $EDITOR and waits: Claude Code, Codex CLI, Gemini CLI, OpenCode, git and more. For anything else, write in PromptPad and use Copy entire prompt (⌘↩)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why not use VS Code or Vim?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They work, with code --wait or plain vim. PromptPad adds a prompt library with templates and snippets, a heading outline and a side-by-side preview, and keeps Save and return in view."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is PromptPad free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. It's free and open source under the MIT licence, with no account and no paid tier."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does macOS say it can't open PromptPad?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "PromptPad isn't notarised yet. After the first attempt, open System Settings › Privacy & Security and choose Open Anyway next to the PromptPad message. You only do this once."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does PromptPad run on Windows and Linux?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Each release includes Windows and Linux preview builds. CI builds and tests them, but they haven't been tried by hand yet. Linux needs GTK 3."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header class="top">
@@ -157,13 +313,18 @@ offset instead of starting over.</pre></div>
 
   <section id="faq" class="wrap">
     <p class="eyebrow">FAQ</p>
-    <h2>Questions</h2>
+    <h2>Questions, answered</h2>
     <div class="faq">
+      <details><summary>What is PromptPad?</summary><p>PromptPad is a free, open-source Markdown editor for writing prompts to terminal coding agents such as Claude Code, Codex CLI, Gemini CLI and OpenCode. When your agent opens an external editor, PromptPad shows the prompt, and <strong>Save and return</strong> sends it back. It's a native app for macOS, with Windows and Linux previews.</p></details>
+      <details><summary>How do I write a long prompt for Claude Code in an external editor?</summary><p>Press <code>Ctrl+G</code> in Claude Code's prompt box. It opens the editor named in <code>$VISUAL</code> (or <code>$EDITOR</code>) with what you've typed so far. Add <code>export VISUAL="promptpad --wait"</code> to <code>~/.zshrc</code> and <code>Ctrl+G</code> opens PromptPad. Save and return puts the finished prompt back in Claude Code.</p></details>
+      <details><summary>How do I change which editor Ctrl+G opens?</summary><p>Set the <code>VISUAL</code> environment variable in your shell profile, then open a new terminal. Claude Code and Codex CLI read <code>$VISUAL</code>, then <code>$EDITOR</code>. Gemini CLI also lets you choose with <code>/editor</code>. <a href="setup.html">Setup for each agent</a>.</p></details>
+      <details><summary>Why does the editor command need --wait?</summary><p>Agents read the prompt file back when the editor command exits. <code>--wait</code> keeps <code>promptpad</code> running until you press Save and return or close the draft, so the agent gets the finished text instead of the original.</p></details>
       <details><summary>Does PromptPad use AI?</summary><p>No. It's an editor. It never calls a model and makes no network requests. Your agent does the AI part.</p></details>
-      <details><summary>macOS says it can't open the app</summary><p>PromptPad isn't notarised yet. After the first attempt, open System Settings › Privacy &amp; Security and choose Open Anyway next to the PromptPad message. You only do this once.</p></details>
-      <details><summary>Why not VS Code or Vim?</summary><p>They work, with <code>code --wait</code> or plain <code>vim</code>. PromptPad adds a prompt library with templates and snippets, a heading outline and a side-by-side preview, and keeps Save and return in view.</p></details>
-      <details><summary>Which agents does it work with?</summary><p>Anything that opens <code>$VISUAL</code> or <code>$EDITOR</code> and waits: Claude Code, Codex, Gemini CLI, OpenCode, git and more. For anything else, write in PromptPad and use Copy entire prompt (⌘↩). <a href="setup.html">Setup for each agent</a>.</p></details>
-      <details><summary>Windows and Linux?</summary><p>Each release includes preview builds. CI builds and tests them, but they haven't been tried by hand yet. Linux needs GTK 3.</p></details>
+      <details><summary>Which agents does it work with?</summary><p>Anything that opens <code>$VISUAL</code> or <code>$EDITOR</code> and waits: Claude Code, Codex CLI, Gemini CLI, OpenCode, git and more. For anything else, write in PromptPad and use Copy entire prompt (⌘↩).</p></details>
+      <details><summary>Why not use VS Code or Vim?</summary><p>They work, with <code>code --wait</code> or plain <code>vim</code>. PromptPad adds a prompt library with templates and snippets, a heading outline and a side-by-side preview, and keeps Save and return in view.</p></details>
+      <details><summary>Is PromptPad free?</summary><p>Yes. It's free and open source under the MIT licence, with no account and no paid tier.</p></details>
+      <details><summary>Why does macOS say it can't open PromptPad?</summary><p>PromptPad isn't notarised yet. After the first attempt, open System Settings › Privacy &amp; Security and choose Open Anyway next to the PromptPad message. You only do this once.</p></details>
+      <details><summary>Does PromptPad run on Windows and Linux?</summary><p>Each release includes Windows and Linux preview builds. CI builds and tests them, but they haven't been tried by hand yet. Linux needs GTK 3.</p></details>
     </div>
   </section>
 
